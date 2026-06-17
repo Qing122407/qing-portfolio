@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yao Huaiqing · Fashion Designer</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --text: #f0f0f0;
+            --muted: #7a7a7a;
+            --accent: #ffffff;
+            --border: #2a2a2a;
+            --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            z-index: 1;
+            padding: 6rem 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-text {
+            z-index: 2;
+        }
+
+        .name {
+            font-size: clamp(4rem, 8vw, 7rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-left: 1px solid #444;
+            padding-left: 1.5rem;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: #444;
+            margin: 2rem 0;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.1s linear;
+            will-change: transform;
+            filter: grayscale(30%) contrast(1.05);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .scroll-hint::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: #555;
+            animation: scrollPulse 2s infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+            50% { opacity: 1; transform: scaleX(1.2); }
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #555;
+            margin-bottom: 3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #222;
+            display: inline-block;
+        }
+
+        .projects {
+            padding: 8rem 0;
+            z-index: 1;
+            position: relative;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .project-slide {
+            flex: 0 0 75vw;
+            max-width: 900px;
+            scroll-snap-align: start;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #141414;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #333;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-image.p1 { background: radial-gradient(circle at 30% 40%, #1e1e1e, #0a0a0a); }
+        .project-image.p2 { background: repeating-linear-gradient(45deg, #111 0px, #111 10px, #0f0f0f 10px, #0f0f0f 20px); }
+        .project-image.p3 { background: linear-gradient(217deg, #1a1a1a, #0d0d0d 70%), linear-gradient(127deg, #121212, #0a0a0a 70%); }
+        .project-image.p4 { background: conic-gradient(from 45deg at 50% 50%, #1a1a1a 25%, #0f0f0f 25%, #0f0f0f 50%, #1a1a1a 50%, #1a1a1a 75%, #0f0f0f 75%); }
+
+        .project-info {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #222;
+        }
+        .project-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #f0f0f0;
+        }
+        .project-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 2px;
+        }
+        .project-desc {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .ctrl-btn {
+            background: none;
+            border: 1px solid #333;
+            color: #999;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            font-family: monospace;
+        }
+        .ctrl-btn:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .skills {
+            padding: 6rem 0;
+            z-index: 1;
+            position: relative;
+        }
+
+        .skill-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 3rem;
+            align-items: baseline;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            font-size: 1.8rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: #555;
+            transition: color 0.3s;
+            cursor: default;
+            position: relative;
+        }
+
+        .skill-item:hover {
+            color: #fff;
+        }
+
+        .skill-item:nth-child(1) { font-size: 2.8rem; }
+        .skill-item:nth-child(2) { font-size: 1.6rem; color: #666; }
+        .skill-item:nth-child(3) { font-size: 2.2rem; }
+        .skill-item:nth-child(4) { font-size: 1.4rem; color: #777; }
+        .skill-item:nth-child(5) { font-size: 2.4rem; }
+
+        .skill-item::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #333;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        .skill-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .footer {
+            padding: 4rem 0;
+            border-top: 1px solid #1a1a1a;
+            color: #444;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 1;
+            position: relative;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .hero-visual {
+                height: 40vh;
+            }
+            .name {
+                font-size: 3rem;
+            }
+            .project-slide {
+                flex: 0 0 85vw;
+            }
+            .project-title {
+                font-size: 1.8rem;
+            }
+            .skill-cloud {
+                gap: 1rem 2rem;
+            }
+            .skill-item {
+                font-size: 1.4rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-text fade-up">
+                    <div class="name">Yao Huaiqing</div>
+                    <div class="subtitle">Fashion Designer</div>
+                    <div class="hero-line"></div>
+                    <p style="color:#666; max-width:360px; font-weight:300;">
+                        Fabric as language, structure as poetry.<br>From concept to final illustration, independently crafting complete fashion collections.
+                    </p>
+                </div>
+                <!-- Right side: Photo display area, no extra decorations -->
+                <div class="hero-visual">
+                    <img src="https://i.postimg.cc/ZRSVW2Lk/wei-xin-tu-pian-20260617172142-568-1.jpg" alt="Portfolio showcase" class="hero-photo" id="parallaxImage">
+                </div>
+            </div>
+            <div class="scroll-hint">Scroll to explore</div>
+        </section>
+
+        <!-- Experience & Projects -->
+        <section class="projects fade-up" id="projectsSection">
+            <div class="section-title">Experience & Projects</div>
+            <div class="carousel" id="carousel">
+                <div class="project-slide">
+                    <div class="project-image p1">
+                        <span>ACHIEVEMENT · 01</span>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <div class="project-title">First Prize in National Fashion Illustration Competition</div>
+                            <p class="project-desc">With solid hand-drawing skills and a keen sense of silhouette, the work was selected as an outstanding example in a national-level competition.</p>
+                        </div>
+                        <div class="project-meta">National · Honor</div>
+                    </div>
+                </div>
+                <div class="project-slide">
+                    <div class="project-image p2">
+                        <span>INTERNSHIP · 02</span>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <div class="project-title">AIGC Fashion Company · AI Model Training</div>
+                            <p class="project-desc">During a six-month internship, responsible for data training and style transfer testing of fashion large models, helping optimize the design generation pipeline for stable text-to-concept output.</p>
+                        </div>
+                        <div class="project-meta">2024-2025 · Internship</div>
+                    </div>
+                </div>
+                <div class="project-slide">
+                    <div class="project-image p3">
+                        <span>COLLECTION · 03</span>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <div class="project-title">Independent Collection "Reconstructing Traces"</div>
+                            <p class="project-desc">From initial inspiration research and mood boards, through extensive sketching, fabric sampling, and toiling, to the final full set of fashion illustrations and garment realization. Independently managed the entire design logic and visual output.</p>
+                        </div>
+                        <div class="project-meta">Personal Work · Collection</div>
+                    </div>
+                </div>
+                <div class="project-slide">
+                    <div class="project-image p4">
+                        <span>CAMPUS · 04</span>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <div class="project-title">Student Union Publicity Department · Social Media Operation</div>
+                            <p class="project-desc">Responsible for content planning and visual output of the school's official social media accounts, coordinating post layouts and event poster design, increasing average post views by 40%.</p>
+                        </div>
+                        <div class="project-meta">Campus Experience · Publicity</div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="ctrl-btn" id="prevBtn">←</button>
+                <button class="ctrl-btn" id="nextBtn">→</button>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="skills fade-up">
+            <div class="section-title">Core Competencies</div>
+            <div class="skill-cloud">
+                <span class="skill-item">Fashion Illustration</span>
+                <span class="skill-item">AIGC-Aided Design</span>
+                <span class="skill-item">Collection Development</span>
+                <span class="skill-item">Fabric Manipulation</span>
+                <span class="skill-item">Visual Communication</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer fade-up">
+            <span>© Yao Huaiqing Portfolio</span>
+            <span>Keep creating · Work only</span>
+        </footer>
+    </div>
+
+    <script>
+        // Parallax scroll: photo moves up slowly
+        const parallaxImage = document.getElementById('parallaxImage');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (parallaxImage) {
+                parallaxImage.style.transform = `translateY(${scrolled * -0.15}px)`;
+            }
+        });
+
+        // Fade-up animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.2, rootMargin: "0px 0px -50px 0px" });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Carousel controls
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (carousel && prevBtn && nextBtn) {
+            const scrollAmount = () => {
+                const slide = document.querySelector('.project-slide');
+                return slide ? slide.offsetWidth + 32 : 600;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
